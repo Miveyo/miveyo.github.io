@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Miveyo Website OAuth client settings. Replace the Client ID after registering
   // this website as a Public OAuth app in Supabase. Never add a client secret here.
   const AUTH_BASE = 'https://drgxwhrlwicukoekxuvp.supabase.co/auth/v1';
-  const OAUTH_CLIENT_ID = 'PASTE_MIVEYO_WEBSITE_CLIENT_ID_HERE';
+  const OAUTH_CLIENT_ID = '751a8b29-1082-4fc0-95cf-2ccd59ec8829';
   const OAUTH_REDIRECT_URI = 'https://miveyo.github.io/auth-callback.html';
   const ACCOUNT_DASHBOARD_URL = 'https://acctmiveyo.github.io/dashboard';
   const SESSION_KEY = 'miveyo.website.oauth.session.v1';
