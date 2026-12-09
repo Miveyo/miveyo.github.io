@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Miveyo</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #f6f8fc; color: #24324a; }
+    main { width: min(520px, calc(100% - 40px)); padding: 42px 30px; border: 1px solid #e6ebf3; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 18px 55px rgba(24, 45, 80, .07); }
+    .mark { width: 46px; height: 46px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 14px; background: #eaf2ff; color: #347fe5; font-size: 27px; font-weight: 800; }
+    h1 { margin: 0 0 10px; font-size: 25px; }
+    p { margin: 0 0 24px; color: #718097; line-height: 1.6; font-size: 14px; }
+    a { display: inline-block; padding: 12px 18px; border-radius: 9px; background: #347fe5; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main id="fallback">
+    <div class="mark">m</div>
+    <h1>Page not found</h1>
+    <p>The page may have moved or the address may be incorrect.</p>
+    <a href="/">Return to Miveyo</a>
+  </main>
+  <script>
+    (() => {
+      const appPrefix = '/accounts';
+      const pathname = window.location.pathname;
+      if (pathname === appPrefix || pathname.startsWith(`${appPrefix}/`)) {
+        const route = pathname.slice(appPrefix.length) || '/';
+        const originalRoute = `${route}${window.location.search}${window.location.hash}`;
+        const destination = `${appPrefix}/?__miveyo_route=${encodeURIComponent(originalRoute)}`;
+        window.location.replace(destination);
+      }
+    })();
+  </script>
+</body>
+</html>
