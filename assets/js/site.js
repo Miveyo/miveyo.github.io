@@ -16,8 +16,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const OAUTH_REDIRECT_URI = 'https://miveyo.github.io/auth-callback.html';
   const ACCOUNT_DASHBOARD_URL = 'https://miveyo.github.io/accounts/dashboard';
   const SESSION_KEY = 'miveyo.website.oauth.session.v1';
+  const ACCOUNTS_SESSION_KEY = 'sb-drgxwhrlwicukoekxuvp-auth-token';
   const FLOW_KEY = 'miveyo.website.oauth.flow.v1';
   const NOTICE_KEY = 'miveyo.website.oauth.notice.v1';
+
+  // Move the previous per-tab website OAuth session into persistent same-origin storage.
+  function migrateLegacyWebsiteSession() {
+    try {
+      if (!localStorage.getItem(SESSION_KEY)) {
+        const legacySession = sessionStorage.getItem(SESSION_KEY);
+        if (legacySession) localStorage.setItem(SESSION_KEY, legacySession);
+      }
+      if (!localStorage.getItem('miveyo.website.oauth.userinfo.v1')) {
+        const legacyUser = sessionStorage.getItem('miveyo.website.oauth.userinfo.v1');
+        if (legacyUser) localStorage.setItem('miveyo.website.oauth.userinfo.v1', legacyUser);
+      }
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem('miveyo.website.oauth.userinfo.v1');
+    } catch (error) {
+      console.warn('[Miveyo Accounts] Unable to migrate the previous tab session:', error);
+    }
+  }
+  migrateLegacyWebsiteSession();
 
   const styleLink = document.createElement('link');
   styleLink.rel = 'stylesheet';
@@ -53,12 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function saveSession(session) {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
   }
 
   function readSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY);
+      const raw = localStorage.getItem(SESSION_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed.access_token !== 'string' || typeof parsed.refresh_token !== 'string') return null;
@@ -69,6 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function clearSession() {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem('miveyo.website.oauth.userinfo.v1');
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem('miveyo.website.oauth.userinfo.v1');
   }
@@ -122,25 +144,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // The Accounts portal and the main website share this origin. If the user
+  // already has a valid Accounts portal session, reuse it for the account link.
+  function getAccountsPortalUser() {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_SESSION_KEY);
+      if (!raw) return null;
+      const stored = JSON.parse(raw);
+      const session = stored?.currentSession || stored?.session || stored;
+      const account = session?.user;
+      if (!session?.access_token || !account?.id) return null;
+      const expiresAt = Number(session.expires_at || 0);
+      if (expiresAt && expiresAt * 1000 <= Date.now()) return null;
+      const email = typeof account.email === 'string' ? account.email : '';
+      const metadata = account.user_metadata || {};
+      const name = metadata.display_name || metadata.full_name || metadata.name || email.split('@')[0] || 'Miveyo user';
+      return { id: account.id, email, name, __miveyoSource: 'accounts-session' };
+    } catch (error) {
+      console.warn('[Miveyo Accounts] Unable to read the shared account session:', error);
+      return null;
+    }
+  }
+
   async function getSignedInUser() {
+    const accountsUser = getAccountsPortalUser();
     let session = await refreshSessionIfNeeded(false);
-    if (!session) return null;
+    if (!session) return accountsUser;
     try {
       const user = await fetchUserInfo(session.access_token);
-      sessionStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
-      return user;
+      localStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
+      return { ...user, __miveyoSource: 'website-oauth' };
     } catch (error) {
-      // A revoked grant or expired token may still be in the browser's tab storage.
       session = await refreshSessionIfNeeded(true);
-      if (!session) return null;
+      if (!session) return accountsUser;
       try {
         const user = await fetchUserInfo(session.access_token);
-        sessionStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
-        return user;
+        localStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
+        return { ...user, __miveyoSource: 'website-oauth' };
       } catch (retryError) {
         clearSession();
         console.warn('[Miveyo Accounts] UserInfo validation failed:', retryError);
-        return null;
+        return accountsUser;
       }
     }
   }
@@ -227,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (status) status.textContent = 'Verifying your Miveyo account…';
       const user = await fetchUserInfo(session.access_token);
-      sessionStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
+      localStorage.setItem('miveyo.website.oauth.userinfo.v1', JSON.stringify(user));
       sessionStorage.setItem(NOTICE_KEY, JSON.stringify({ kind: 'success', text: `Signed in to Miveyo as ${user.email || user.name || 'your account'}.` }));
       sessionStorage.removeItem(FLOW_KEY);
       window.location.replace(safeReturnPath(flow.returnTo));
@@ -275,16 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
       manage.target = '_blank';
       manage.rel = 'noopener noreferrer';
       manage.textContent = 'Manage Miveyo account ↗';
-      const signOut = document.createElement('button');
-      signOut.type = 'button';
-      signOut.className = 'miveyo-local-signout';
-      signOut.textContent = 'Sign out on this website';
-      signOut.addEventListener('click', () => {
-        clearSession();
-        panel.hidden = true;
-        window.location.reload();
-      });
-      panel.append(signedIn, manage, signOut);
+      panel.append(signedIn, manage);
     } else {
       const hint = document.createElement('p');
       hint.className = 'miveyo-account-menu-hint';
@@ -338,10 +373,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function initializeAccountControl() {
     const user = await getSignedInUser();
+    document.querySelector('.nav .miveyo-account-wrap')?.remove();
+    document.querySelector('.mobile-menu .miveyo-mobile-account-link')?.remove();
     buildDesktopAccountControl(user);
     buildMobileAccountControl(user);
     showAuthNotice();
   }
+
+  // Update already-open Miveyo tabs when Accounts signs in or out elsewhere.
+  window.addEventListener('storage', event => {
+    if (event.key === SESSION_KEY || event.key === ACCOUNTS_SESSION_KEY || event.key === null) {
+      void initializeAccountControl();
+    }
+  });
 
   if (window.location.pathname.endsWith('/auth-callback.html')) {
     void handleOAuthCallback();
