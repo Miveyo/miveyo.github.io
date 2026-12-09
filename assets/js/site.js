@@ -1,3 +1,30 @@
+/*
+ * Miveyo shared favicon.
+ * This script is loaded by every root-level page, so the favicon is fixed centrally.
+ */
+(function enforceMiveyoFavicon() {
+  const applyMiveyoFavicon = () => {
+    const faviconUrl = '/assets/images/logo_notext_small.png?v=20261209';
+    document.head
+      .querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')
+      .forEach(link => link.remove());
+
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/png';
+    favicon.href = faviconUrl;
+    document.head.appendChild(favicon);
+
+    const appleTouchIcon = document.createElement('link');
+    appleTouchIcon.rel = 'apple-touch-icon';
+    appleTouchIcon.href = faviconUrl;
+    document.head.appendChild(appleTouchIcon);
+  };
+
+  if (document.head) applyMiveyoFavicon();
+  else document.addEventListener('DOMContentLoaded', applyMiveyoFavicon, { once: true });
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[target="_blank"]').forEach(a => {
     const rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
