@@ -2,6 +2,38 @@
  * Miveyo shared favicon.
  * This script is loaded by every root-level page, so the favicon is fixed centrally.
  */
+/*
+ * Shared Miveyo theme bootstrap.
+ * Keep this before the existing favicon and OAuth code.
+ */
+(function bootstrapMiveyoTheme() {
+    let saved = null;
+
+    try {
+        saved = localStorage.getItem('miveyo.theme.preference.v1');
+    } catch (_) {
+        // Storage may be blocked.
+    }
+
+    const systemDark = !!(
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+    );
+
+    document.documentElement.dataset.theme =
+        saved === 'dark' || saved === 'light'
+            ? saved
+            : (systemDark ? 'dark' : 'light');
+
+    if (!document.querySelector('script[data-miveyo-theme-controller]')) {
+        const script = document.createElement('script');
+
+        script.src = '/assets/js/miveyo-theme.js?v=20261209';
+        script.dataset.miveyoThemeController = 'true';
+
+        document.head.appendChild(script);
+    }
+})();
 (function enforceMiveyoFavicon() {
   const applyMiveyoFavicon = () => {
     const faviconUrl = '/assets/images/logo_notext_small.png?v=20261209';
