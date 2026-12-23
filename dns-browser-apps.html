@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover and publish HTML apps made for DNS Browser.">
+  <meta name="theme-color" content="#ffffff">
+  <title>DNS Browser Apps | Miveyo</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/images/logo_notext_small.png">
+  <style>
+    .apps-hero{padding:62px 0 42px;background:radial-gradient(ellipse at 86% 20%,rgba(41,190,232,.16),transparent 36%),linear-gradient(180deg,#f3f9ff,#fff)}
+    .apps-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:28px 0}
+    .apps-search{flex:1;min-width:220px;max-width:520px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+    .apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .app-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px rgba(20,46,75,.04);display:flex;flex-direction:column;min-height:220px}
+    .app-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#eaf6fd;color:#0877d8;font-size:23px;margin-bottom:17px}
+    .app-card h3{margin-bottom:7px}.app-card p{color:var(--muted);font-size:14px;flex:1}
+    .app-meta{font-size:11px;color:var(--muted);margin:8px 0 16px}
+    .app-actions{display:flex;gap:8px;align-items:center}
+    .app-actions .btn{padding:9px 13px;font-size:12px}
+    .app-upload{margin-top:42px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+    .app-upload form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .app-upload label{font-size:13px;font-weight:700;color:var(--ink);display:grid;gap:6px}
+    .app-upload input,.app-upload textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+    .app-upload textarea{min-height:88px;resize:vertical}.app-upload .wide{grid-column:1/-1}
+    .app-status{margin-top:14px;color:var(--muted);font-size:13px;min-height:22px}
+    .app-status.error{color:#b42318}.app-status.success{color:#16804a}
+    .app-note{font-size:12px;color:var(--muted);margin-top:12px}
+    .app-empty{padding:34px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}
+    @media(max-width:650px){.app-upload form{grid-template-columns:1fr}.app-upload .wide{grid-column:auto}.apps-hero{padding:42px 0 30px}}
+  </style>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Miveyo home"><img src="assets/images/logo_notext_small.png" alt=""><span><span class="brand-name">MIVEYO</span><span class="brand-sub">SOFTWARE & PROJECTS</span></span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <details><summary>Products ▾</summary><div class="dropdown"><a href="dns-browser.html">DNS Browser</a><a href="dns-browser-apps.html">DNS Browser Apps</a><a href="pc-optimizer.html">PC Optimizer</a><a href="quatnum-os.html">Quatnum OS</a></div></details>
+      <details><summary>Resources ▾</summary><div class="dropdown"><a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="dns-browser-dev.html">DNS Browser Dev</a><a href="release-notes.html">Release notes</a></div></details>
+      <a href="event.html">News & events</a><a class="nav-cta" href="accounts/">Miveyo Account ↗</a>
+    </nav>
+    <details class="mobile-menu"><summary>Menu ☰</summary><div class="mobile-links"><a href="index.html">Home</a><a href="dns-browser.html">DNS Browser</a><a href="dns-browser-apps.html">DNS Browser Apps</a><a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="accounts/">Miveyo Account</a></div></details>
+  </div>
+</header>
+<main id="main">
+  <section class="apps-hero"><div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="dns-browser.html">DNS Browser</a> / Apps</div>
+    <div class="eyebrow">The DNS Browser app ecosystem</div>
+    <h1>Small apps. More possibilities.</h1>
+    <p class="lead">Discover HTML apps built for DNS Browser. Install a <strong>.mvxp</strong> package in DNS Browser 3.0, or publish an app of your own with your Miveyo account.</p>
+    <div class="hero-actions"><a class="btn" href="#catalog">Explore apps ↓</a><a class="btn secondary" href="#publish">Publish an app</a></div>
+  </div></section>
+  <section class="section" id="catalog"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Community catalog</div><h2>DNS Browser Apps</h2></div><p>Only published packages appear in the public catalog. New submissions are held for review before publication.</p></div>
+    <div class="apps-toolbar"><input class="apps-search" id="app-search" type="search" placeholder="Search apps by name or description"><span id="catalog-count" class="app-meta">Loading apps…</span></div>
+    <div class="apps-grid" id="apps-grid"><div class="app-empty">Loading the app catalog…</div></div>
+  </div></section>
+  <section class="section soft" id="publish"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Made by the community</div><h2>Publish your app</h2></div><p>Sign in with your Miveyo account to submit an app package. Submissions are private to you until reviewed and published.</p></div>
+    <div class="app-upload">
+      <div id="account-state" class="app-meta">Checking Miveyo account…</div>
+      <form id="upload-form">
+        <label>App name<input id="app-name" maxlength="80" required placeholder="My DNS Browser app"></label>
+        <label>Version<input id="app-version" maxlength="32" required value="1.0.0"></label>
+        <label class="wide">Description<textarea id="app-description" maxlength="500" required placeholder="What does your app do?"></textarea></label>
+        <label class="wide">App package (.mvxp)<input id="app-package" type="file" accept=".mvxp,application/zip" required></label>
+        <div class="wide"><button class="btn" id="upload-button" type="submit">Sign in to submit</button><p class="app-note">Maximum package size: 50 MB. Uploading requires a Miveyo account. Packages are stored privately and remain pending until approved.</p></div>
+      </form>
+      <div id="upload-status" class="app-status" role="status" aria-live="polite"></div>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>© Miveyo · DNS Browser Apps</span><a href="dns-browser.html">About DNS Browser</a></div></footer>
+<script>
+(() => {
+  'use strict';
+  const API = 'https://drgxwhrlwicukoekxuvp.supabase.co';
+  const AUTH = API + '/auth/v1';
+  const REST = API + '/rest/v1';
+  const STORAGE = API + '/storage/v1';
+  const KEY = 'sb_publishable_hVGIw1Uzndi8W5ASBY735Q_kac8mpyp';
+  const WEBSITE_CLIENT_ID = '751a8b29-1082-4fc0-95cf-2ccd59ec8829';
+  const BUCKET = 'dns-browser-apps';
+  const $ = id => document.getElementById(id);
+  let currentUser = null;
+  let accessToken = null;
+  let allApps = [];
+
+  function readSession() {
+    try {
+      const website = JSON.parse(localStorage.getItem('miveyo.website.oauth.session.v1') || 'null');
+      if (website?.access_token && website?.refresh_token) return {source:'website', ...website};
+      const raw = JSON.parse(localStorage.getItem('sb-drgxwhrlwicukoekxuvp-auth-token') || 'null');
+      const slot = raw?.currentSession ? 'currentSession' : (raw?.session ? 'session' : null);
+      const account = slot ? raw[slot] : raw;
+      if (account?.access_token) return {...account, source:'accounts', _raw:raw, _slot:slot};
+    } catch (_) {}
+    return null;
+  }
+  async function getSession() {
+    let session = readSession();
+    if (!session) return null;
+    const rawExpiry = Number(session.expires_at || 0);
+    const expiryMs = rawExpiry > 0 && rawExpiry < 1000000000000 ? rawExpiry * 1000 : rawExpiry;
+    if (expiryMs && expiryMs <= Date.now() + 60000 && session.refresh_token) {
+      const isWebsiteOAuth = session.source === 'website';
+      const endpoint = isWebsiteOAuth ? AUTH + '/oauth/token' : AUTH + '/token?grant_type=refresh_token';
+      const body = isWebsiteOAuth
+        ? new URLSearchParams({grant_type:'refresh_token',refresh_token:session.refresh_token,client_id:WEBSITE_CLIENT_ID})
+        : JSON.stringify({refresh_token:session.refresh_token});
+      const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':isWebsiteOAuth?'application/x-www-form-urlencoded':'application/json',apikey:KEY},body});
+      const data = await response.json().catch(()=>({}));
+      if (!response.ok || !data.access_token) throw new Error(data.error_description || data.msg || 'Your Miveyo session expired. Sign in again.');
+      const expiresIn = Number(data.expires_in) || 3600;
+      const updated = {...session, access_token:data.access_token, refresh_token:data.refresh_token || session.refresh_token};
+      if (isWebsiteOAuth) {
+        updated.expires_at = Date.now() + expiresIn * 1000;
+        delete updated.source;
+        localStorage.setItem('miveyo.website.oauth.session.v1', JSON.stringify(updated));
+      } else {
+        updated.expires_at = Math.floor(Date.now()/1000) + expiresIn;
+        updated.expires_in = expiresIn;
+        delete updated.source; delete updated._raw; delete updated._slot;
+        const raw = session._raw || {};
+        if (session._slot) raw[session._slot] = updated;
+        else Object.assign(raw, updated);
+        localStorage.setItem('sb-drgxwhrlwicukoekxuvp-auth-token', JSON.stringify(raw));
+      }
+      session = {...updated, source:isWebsiteOAuth?'website':'accounts'};
+    }
+    return session;
+  }
+  async function authHeaders() {
+    const session = await getSession();
+    if (!session?.access_token) return null;
+    const response = await fetch(AUTH + '/user', {headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}});
+    if (!response.ok) return null;
+    currentUser = await response.json();
+    accessToken = session.access_token;
+    return {apikey:KEY,Authorization:'Bearer '+accessToken};
+  }
+  function status(message,kind='') { $('upload-status').textContent=message; $('upload-status').className='app-status '+kind; }
+  function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function renderApps() {
+    const q = $('app-search').value.trim().toLowerCase();
+    const apps = allApps.filter(a => !q || (a.name+' '+a.description+' '+a.author_name).toLowerCase().includes(q));
+    $('catalog-count').textContent = apps.length + (apps.length===1?' app':' apps');
+    const grid=$('apps-grid');
+    if (!apps.length) { grid.innerHTML='<div class="app-empty">No published apps found. Be the first to submit one.</div>'; return; }
+    grid.innerHTML=apps.map(a=>`<article class="app-card"><div class="app-mark">▣</div><h3>${escapeHtml(a.name)}</h3><p>${escapeHtml(a.description || 'A community-made DNS Browser app.')}</p><div class="app-meta">v${escapeHtml(a.version)} · ${escapeHtml(a.author_name || 'Miveyo community')}</div><div class="app-actions"><button class="btn" type="button" data-download="${escapeHtml(a.id)}">Get app</button><span class="app-meta">.mvxp</span></div></article>`).join('');
+    grid.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>downloadApp(button.dataset.download,button)));
+  }
+  async function loadCatalog() {
+    try {
+      const response=await fetch(REST+'/dns_browser_apps?select=id,name,description,version,author_name,package_path,created_at&status=eq.published&order=created_at.desc',{headers:{apikey:KEY}});
+      if (!response.ok) throw new Error('Catalog request failed ('+response.status+').');
+      allApps=await response.json(); renderApps();
+    } catch(error) {
+      $('apps-grid').innerHTML='<div class="app-empty">The catalog could not be loaded. '+escapeHtml(error.message)+'</div>';
+      $('catalog-count').textContent='Unavailable';
+    }
+  }
+  async function downloadApp(id,button) {
+    const app=allApps.find(x=>x.id===id); if(!app)return;
+    button.disabled=true; button.textContent='Preparing…';
+    try {
+      const response=await fetch(STORAGE+'/object/sign/'+BUCKET+'/'+app.package_path.split('/').map(encodeURIComponent).join('/'),{
+        method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:300})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.message||'Could not create a download link.');
+      const path=data.signedURL||data.signedUrl;
+      const url=path.startsWith('http')?path:STORAGE+path;
+      const link=document.createElement('a');link.href=url;link.download=app.name+'.mvxp';document.body.appendChild(link);link.click();link.remove();
+      button.textContent='Downloaded';
+    } catch(error){button.textContent='Try again';status(error.message,'error');}
+    finally{button.disabled=false;}
+  }
+  async function refreshAccount() {
+    try {
+      const headers=await authHeaders();
+      if (!headers) {
+        $('account-state').textContent='You are not signed in. Sign in with your Miveyo account to submit an app.';
+        $('upload-button').textContent='Sign in to submit';
+        $('upload-button').onclick=()=>location.href='/accounts/';
+        return;
+      }
+      $('account-state').textContent='Signed in as '+(currentUser.email||'your Miveyo account')+'. New uploads are submitted for review.';
+      $('upload-button').textContent='Submit app for review';
+    } catch(error) {
+      $('account-state').textContent=error.message;
+      $('upload-button').textContent='Sign in to submit';
+    }
+  }
+  $('app-search').addEventListener('input',renderApps);
+  $('upload-form').addEventListener('submit',async event=>{
+    event.preventDefault();status('');
+    const button=$('upload-button');
+    try {
+      const headers=await authHeaders();
+      if(!headers){location.href='/accounts/';return;}
+      const file=$('app-package').files[0];
+      if(!file || !file.name.toLowerCase().endsWith('.mvxp'))throw new Error('Choose a .mvxp app package.');
+      if(file.size<=0 || file.size>50*1024*1024)throw new Error('The package must be smaller than 50 MB.');
+      const name=$('app-name').value.trim(),version=$('app-version').value.trim(),description=$('app-description').value.trim();
+      if(!name || !version || !description)throw new Error('Complete the app name, version and description.');
+      button.disabled=true;button.textContent='Uploading package…';
+      const packagePath=currentUser.id+'/'+crypto.randomUUID()+'.mvxp';
+      const upload=await fetch(STORAGE+'/object/'+BUCKET+'/'+packagePath.split('/').map(encodeURIComponent).join('/'),{
+        method:'POST',headers:{...headers,'Content-Type':'application/zip','x-upsert':'false'},body:file
+      });
+      const uploadData=await upload.json().catch(()=>({}));
+      if(!upload.ok)throw new Error(uploadData.message||uploadData.error||'Package upload failed.');
+      button.textContent='Submitting…';
+      const row={owner_id:currentUser.id,name,description,version,package_path:packagePath,package_size:file.size,status:'pending',author_name:(currentUser.user_metadata?.display_name || currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || 'Miveyo creator')};
+      const insert=await fetch(REST+'/dns_browser_apps',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(row)});
+      const insertData=await insert.json().catch(()=>({}));
+      if(!insert.ok){
+        await fetch(STORAGE+'/object/'+BUCKET+'/'+packagePath.split('/').map(encodeURIComponent).join('/'),{method:'DELETE',headers});
+        throw new Error(insertData.message||insertData.details||'App metadata could not be saved.');
+      }
+      status('Your app was submitted successfully and is pending review. It will appear in the catalog after approval.','success');
+      $('upload-form').reset();$('app-version').value='1.0.0';
+    } catch(error){status(error.message,'error');}
+    finally{button.disabled=false;button.textContent='Submit app for review';}
+  });
+  loadCatalog();refreshAccount();
+})();
+</script>
+</body>
+</html>
