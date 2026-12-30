@@ -1,183 +1,389 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>DNS Browser | Miveyo</title>
-        <meta name="description" content="Explore DNS Browser 3.0, its interface, per-site DNS controls, built-in AdBlocker and network monitoring tools.">
-        <meta name="theme-color" content="#ffffff">
-        <link rel="stylesheet" href="assets/css/site.css">
-        <link rel="icon" href="assets/images/dns-browser-logo.webp">
-    </head>
-    <body>
-        <a class="skip" href="#main">Skip to content</a>
-        <header class="site-header">
-            <div class="container header-inner">
-                <a class="brand" href="index.html" aria-label="Miveyo home"> <img src="assets/images/logo_notext_small.png" alt=""><span><span class="brand-name">MIVEYO</span><span class="brand-sub">SOFTWARE & PROJECTS</span></span> </a>
-                <nav class="nav" aria-label="Primary navigation">
-                    <a href="index.html">Home</a>
-                    <details>
-                        <summary>Products ▾</summary>
-                        <div class="dropdown">
-                            <a href="dns-browser.html">DNS Browser</a><a href="pc-optimizer.html">PC Optimizer</a><a href="quatnum-os.html">Quatnum OS</a>
-                        </div>
-                    </details>
-                    <details>
-                        <summary>Resources ▾</summary>
-                        <div class="dropdown">
-                            <a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="dns-browser-dev.html">DNS Browser Dev</a><a href="release-notes.html">Release notes</a>
-                        </div>
-                    </details>
-                    <a href="event.html">News & events</a>
-                    <a class="nav-cta" href="downloads.html">Downloads ↗</a>
-                </nav>
-                <details class="mobile-menu">
-                    <summary>Menu ☰</summary>
-                    <div class="mobile-links">
-                        <a href="index.html">Home</a><a href="dns-browser.html">DNS Browser</a><a href="pc-optimizer.html">PC Optimizer</a><a href="quatnum-os.html">Quatnum OS</a><a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="event.html">News & events</a>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DNS Browser 3.0 | Miveyo</title>
+    <meta name="description" content="Meet DNS Browser 3.0: Chromium-based browsing with built-in content blocking, per-site DNS, network monitoring, password management, sync and powerful tab controls.">
+    <meta name="theme-color" content="#071528">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DNS Browser 3.0 | Miveyo">
+    <meta property="og:description" content="More control. More protection. A better way to browse.">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/dns-browser.css">
+    <link rel="icon" href="assets/images/dns-browser-logo.webp">
+</head>
+<body class="dns-page">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Miveyo home">
+                <img src="assets/images/logo_notext_small.png" alt="">
+                <span><span class="brand-name">MIVEYO</span><span class="brand-sub">SOFTWARE & PROJECTS</span></span>
+            </a>
+            <nav class="nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <details>
+                    <summary>Products ▾</summary>
+                    <div class="dropdown">
+                        <a href="dns-browser.html" aria-current="page">DNS Browser</a><a href="pc-optimizer.html">PC Optimizer</a><a href="quatnum-os.html">Quatnum OS</a>
                     </div>
                 </details>
-            </div>
-        </header>
-        <main id="main">
-            <section class="page-hero">
-                <div class="container">
-                    <div class="breadcrumb">
-                        <a href="index.html">Home</a> / Products / DNS Browser
+                <details>
+                    <summary>Resources ▾</summary>
+                    <div class="dropdown">
+                        <a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="dns-browser-dev.html">DNS Browser Dev</a><a href="release-notes.html">Release notes</a>
                     </div>
-                    <div class="eyebrow">Miveyo product</div>
-                    <h1>DNS Browser 3.0</h1>
-                    <p>A rebuilt Chromium-based desktop browser with a refreshed interface, configurable DNS, built-in ad blocking and practical network tools.</p>
-                    <div class="hero-actions">
-                        <a class="btn" href="#screenshots">Explore the interface ↓</a>
-                        <a class="btn secondary" href="dns-browser-dev.html">Development archive</a>
+                </details>
+                <a href="event.html">News & events</a>
+                <a class="nav-cta" href="downloads.html">Downloads ↗</a>
+            </nav>
+            <details class="mobile-menu">
+                <summary>Menu ☰</summary>
+                <div class="mobile-links">
+                    <a href="index.html">Home</a><a href="dns-browser.html" aria-current="page">DNS Browser</a><a href="pc-optimizer.html">PC Optimizer</a><a href="quatnum-os.html">Quatnum OS</a><a href="downloads.html">Download Center</a><a href="support.html">Support</a><a href="event.html">News & events</a>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- HERO -->
+        <section class="dns-hero">
+            <div class="container dns-hero-inner">
+                <div class="dns-hero-copy">
+                    <div class="dns-eyebrow"><span class="dns-eyebrow-line"></span>Miveyo · Desktop browser</div>
+                    <div class="dns-status"><span class="dns-status-dot"></span> Version 3.0 · In development</div>
+                    <h1>Browse on <span>your terms.</span></h1>
+                    <p class="dns-hero-lead">A Chromium-based browser built around the controls that matter: smarter DNS, built-in content blocking, stronger account tools and a workspace you can shape.</p>
+                    <div class="dns-hero-actions">
+                        <a class="dns-btn dns-btn-primary" href="#features">Explore the features <span aria-hidden="true">↓</span></a>
+                        <a class="dns-btn dns-btn-quiet" href="dns-browser-dev.html">Follow development <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="dns-hero-meta">
+                        <span><i class="dns-meta-icon" aria-hidden="true">⌘</i> Chromium-based</span>
+                        <span><i class="dns-meta-icon" aria-hidden="true">▣</i> Windows desktop</span>
+                        <span><i class="dns-meta-icon" aria-hidden="true">◈</i> Miveyo ecosystem</span>
                     </div>
                 </div>
-            </section>
-            <section class="section">
-                <div class="container hero-grid">
+
+                <div class="dns-hero-visual">
+                    <div class="dns-visual-glow" aria-hidden="true"></div>
+                    <div class="dns-window">
+                        <div class="dns-window-bar" aria-hidden="true">
+                            <span class="dns-window-dot"></span><span class="dns-window-dot"></span><span class="dns-window-dot"></span>
+                            <span class="dns-window-address"><span class="dns-lock">⌑</span> Search or enter address</span>
+                            <span class="dns-window-menu">•••</span>
+                        </div>
+                        <img src="assets/images/dns-browser-3-new-tab.png" alt="DNS Browser 3.0 main browser interface showing its new-tab page, search and quick links" fetchpriority="high">
+                    </div>
+                    <div class="dns-float-card dns-float-card-left">
+                        <span class="dns-float-icon">◈</span>
+                        <span><strong>Protection built in</strong><small>Content & tracker controls</small></span>
+                    </div>
+                    <div class="dns-float-card dns-float-card-right">
+                        <span class="dns-pulse"></span>
+                        <span><strong>Your browser. Your rules.</strong><small>Per-site controls and more</small></span>
+                    </div>
+                </div>
+            </div>
+            <div class="container dns-hero-footnote">
+                <span class="dns-footnote-mark">i</span>
+                <p>DNS Browser 3.0 is still being developed. The Download Center currently lists archived DNS Browser 2.x releases, not a 3.0 installer.</p>
+            </div>
+        </section>
+
+        <!-- POSITIONING STRIP -->
+        <section class="dns-value-strip" aria-label="Browser focus areas">
+            <div class="container dns-value-inner">
+                <div><span class="dns-value-symbol">01</span><span>Privacy controls</span></div>
+                <div><span class="dns-value-symbol">02</span><span>Network visibility</span></div>
+                <div><span class="dns-value-symbol">03</span><span>Flexible workspace</span></div>
+                <div><span class="dns-value-symbol">04</span><span>Connected account</span></div>
+            </div>
+        </section>
+
+        <!-- FEATURE GRID -->
+        <section class="dns-section" id="features">
+            <div class="container">
+                <div class="dns-section-heading">
                     <div>
-                        <span class="pill soon">Version 3.0 · In development</span>
-                        <h2 style="margin-top:16px">A fresh rebuild. A more controlled browsing experience.</h2>
-                        <p class="lead">DNS Browser 3.0 is a fresh rebuild of the desktop browser, with a redesigned interface and a stronger focus on network-level controls and everyday usability.</p>
-                        <div class="callout">DNS Browser 3.0 is still in development. The downloads listed elsewhere on this website are archived DNS Browser 2.x releases, not 3.0 installers.</div>
+                        <div class="dns-eyebrow"><span class="dns-eyebrow-line"></span>Made for everyday control</div>
+                        <h2>The tools you need.<br><span class="dns-heading-muted">Where you need them.</span></h2>
                     </div>
-                    <div class="hero-art">
-                        <img src="assets/images/dns-browser-3-new-tab.png" alt="DNS Browser 3.0 new tab interface">
-                    </div>
+                    <p>DNS Browser brings privacy, network controls and everyday browsing tools into one desktop experience instead of scattering them across extensions and menus.</p>
                 </div>
-            </section>
-            <section class="section soft">
-                <div class="container">
-                    <div class="section-head">
-                        <div>
-                            <div class="eyebrow">Version 3.0 highlights</div>
-                            <h2>Built around useful controls</h2>
+
+                <div class="dns-feature-grid">
+                    <article class="dns-feature-card dns-feature-card-large">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-blue">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8.1-7 10-4.1-1.9-7-5.3-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+                        </span><span class="dns-feature-index">01 / PROTECTION</span></div>
+                        <h3>Block the noise.</h3>
+                        <p>Use the integrated content-blocking engine with filter-list support for ads and trackers. Keep more control over what a page is allowed to load.</p>
+                        <div class="dns-tag-row"><span>EasyList</span><span>EasyPrivacy</span><span>Custom rules</span></div>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-violet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.2 5.1 3.2 8.5s-1 6.2-3.2 8.5c-2.2-2.3-3.2-5.1-3.2-8.5s1-6.2 3.2-8.5Z"/></svg>
+                        </span><span class="dns-feature-index">02 / DNS</span></div>
+                        <h3>DNS that adapts.</h3>
+                        <p>Choose global and fallback DNS providers, add per-domain rules, and use built-in AdGuard DNS or HaGeZi Mini presets.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-teal">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M6.5 3.5v6M17.5 3.5v6M5 10.5h14v9H5z"/><path d="m9 15 2 2 4-4"/></svg>
+                        </span><span class="dns-feature-index">03 / SITE CONTROL</span></div>
+                        <h3>Delete data for this site.</h3>
+                        <p>Delete data for the current website without having to dig through a browser-wide cleanup flow.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-cyan">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m6.5 15 3.3-4 2.5 2 4.7-6 2.5 2"/><circle cx="17" cy="7" r="1"/></svg>
+                        </span><span class="dns-feature-index">04 / NETWORK</span></div>
+                        <h3>See your network.</h3>
+                        <p>Monitor data usage and transfer speeds, set a data limit and keep track of monthly usage.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-amber">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                        </span><span class="dns-feature-index">05 / PASSWORDS</span></div>
+                        <h3>Your vault, verified.</h3>
+                        <p>Manage saved credentials in the built-in password vault, with Windows verification before stored passwords are accessed.</p>
+                    </article>
+
+                    <article class="dns-feature-card dns-feature-card-large dns-feature-card-sync">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-blue">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14.8-2L3 8M4 4v4h4M4 16a8 8 0 0 0 14.8 2L21 16m-1 4v-4h-4"/></svg>
+                        </span><span class="dns-feature-index">06 / MIVEYO ACCOUNT</span></div>
+                        <h3>Your browser travels with your account.</h3>
+                        <p>Sign in with your Miveyo Account to sync bookmarks, history and saved passwords across your connected DNS Browser sessions.</p>
+                        <div class="dns-sync-preview" aria-hidden="true">
+                            <span><i>▤</i> Bookmarks</span><span><i>◷</i> History</span><span><i>▣</i> Passwords</span><b>↔</b>
                         </div>
-                        <p>These highlights correspond to the current development screenshots shown below.</p>
-                    </div>
-                    <div class="card grid three">
-                        <article class="card">
-                            <div class="card-icon">◈</div>
-                            <h3>Built-in AdBlocker</h3>
-                            <p>Use the integrated request-blocking engine and review its results with an ad-block testing page.</p>
-                        </article>
-                        <article class="card">
-                            <div class="card-icon">▤</div>
-                            <h3>Updated new tab</h3>
-                            <p>A clean start page with search and quick links to frequently used websites.</p>
-                        </article>
-                        <article class="card" style="grid-area:1 / 2 / 2 / 3;">
-                            <div class="card-icon">⌕</div>
-                            <h3>Custom per-site DNS</h3>
-                            <p>Configure DNS providers for individual domains, alongside global and fallback DNS settings.</p>
-                        </article>
-                        <article class="card" style="grid-area:1 / 3 / 2 / 4;">
-                            <div class="card-icon">⌁</div>
-                            <h3>Network Monitor</h3>
-                            <p>Review data usage, a configurable data limit, monthly reset information and transfer-speed details.</p>
-                        </article>
-                        <article class="card" style="grid-area:2 / 2 / 3 / 3;">
-                            <div class="card-icon">⚙</div>
-                            <h3>Organized settings</h3>
-                            <p>Centralized settings for account and security, appearance, navigation, applications and advanced options.</p>
-                        </article>
-                        <article class="card" style="grid-area:2 / 3 / 3 / 4;">
-                            <div class="card-icon">◇</div>
-                            <h3>Desktop browser rebuild</h3>
-                            <p>A new development cycle focused on a refreshed desktop experience and practical browser controls.</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-            <section class="section" id="screenshots">
-                <div class="container">
-                    <div class="section-head">
-                        <div>
-                            <div class="eyebrow">Actual application screenshots</div>
-                            <h2>DNS Browser 3.0 interface</h2>
-                        </div>
-                        <p>These screenshots are from the DNS Browser 3.0 build and replace the older 2.x visuals previously shown in this section.</p>
-                    </div>
-                    <div class="screenshot-grid">
-                        <div class="card">
-                            <img src="assets/images/dns-browser-3-new-tab.png" alt="DNS Browser 3.0 new tab page with search and quick links">
-                            <h3 style="margin-top:14px">New Tab UI</h3>
-                            <p>Updated start page with the DNS Browser logo, web search and quick-access tiles.</p>
-                            <div class="gallery-caption">DNS Browser 3.0 · New tab</div>
-                        </div>
-                        <div class="card">
-                            <img src="assets/images/dns-browser-3-adblocker.png" alt="DNS Browser 3.0 built-in AdBlocker test results">
-                            <h3 style="margin-top:14px">Built-in AdBlocker</h3>
-                            <p>A view of the browser's built-in ad-blocking capability during an ad-block test.</p>
-                            <div class="gallery-caption">DNS Browser 3.0 · Content blocking</div>
-                        </div>
-                        <div class="card">
-                            <img src="assets/images/dns-browser-3-settings.png" alt="DNS Browser 3.0 settings interface with account and security options">
-                            <h3 style="margin-top:14px">Settings UI</h3>
-                            <p>Organized settings categories, including account and security, appearance, navigation and advanced options.</p>
-                            <div class="gallery-caption">DNS Browser 3.0 · Settings</div>
-                        </div>
-                        <div class="card" style="grid-area:1 / 2 / 2 / 3;">
-                            <img src="assets/images/dns-browser-3-per-site-dns.png" alt="DNS Browser 3.0 global and per-site DNS provider settings">
-                            <h3 style="margin-top:14px">Per-site DNS provider</h3>
-                            <p>Global DNS, fallback DNS and per-site DNS rules are managed from the advanced DNS settings.</p>
-                            <div class="gallery-caption">DNS Browser 3.0 · Network controls</div>
-                        </div>
-                        <div class="card" style="grid-area:2 / 2 / 3 / 3;">
-                            <img src="assets/images/dns-browser-3-network-monitor.png" alt="DNS Browser 3.0 network monitor with data usage and transfer speeds">
-                            <h3 style="margin-top:14px">Network Monitor</h3>
-                            <p>Review data usage, set a data limit and inspect monthly usage and transfer-speed information.</p>
-                            <div class="gallery-caption">DNS Browser 3.0 · Network monitor</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="section soft">
-                <div class="container">
-                    <div class="feature-band">
-                        <div>
-                            <div class="eyebrow" style="color:#d9f4ff">Previous generations</div>
-                            <h2>Looking for older DNS Browser screenshots?</h2>
-                            <p>The original gallery contains archived visuals from earlier DNS Browser 2.x releases.</p>
-                        </div>
-                        <a class="btn" href="dns-browser-gallery.html">View archived gallery →</a>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <footer>
-            <div class="container footer-inner">
-                <div>
-                    <div class="footer-brand">MIVEYO</div>
-                    <div class="footer-small">Software & projects</div>
-                    <div class="footer-small" style="margin-top:8px">© 2026 Miveyo. All rights reserved.</div>
-                </div>
-                <div class="footer-links">
-                    <a href="dns-browser.html">DNS Browser</a><a href="downloads.html">Downloads</a><a href="support.html">Support</a><a href="event.html">News & events</a>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-violet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M8 5v4M14 5v4M7 13h4M14 13h3"/></svg>
+                        </span><span class="dns-feature-index">07 / TABS</span></div>
+                        <h3>Tabs that stay organized.</h3>
+                        <p>Group tabs, drag them into a new order and move around your workspace without losing your flow.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-rose">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="M8 5.5v13M8 9h12"/><path d="m11 14 2 2 4-4"/></svg>
+                        </span><span class="dns-feature-index">08 / SESSIONS</span></div>
+                        <h3>Private when you need it.</h3>
+                        <p>Open a private window for a separate browsing session, or restore your previous tabs when you return.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-cyan">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>
+                        </span><span class="dns-feature-index">09 / SHARING</span></div>
+                        <h3>Share with a scan.</h3>
+                        <p>Turn the current page into a QR code so another device can open it without typing the address.</p>
+                    </article>
+
+                    <article class="dns-feature-card">
+                        <div class="dns-feature-top"><span class="dns-feature-icon dns-icon-amber">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 13.8 9.2 20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+                        </span><span class="dns-feature-index">10 / AI</span></div>
+                        <h3>MDNS AI, with clear controls.</h3>
+                        <p>Configure MDNS AI and manage the browser-tool permissions used by its in-browser assistant.</p>
+                    </article>
                 </div>
             </div>
-        </footer>
-        <script src="assets/js/site.js" defer></script>
-    </body>
+        </section>
+
+        <!-- NETWORK VISUAL / GRAPH -->
+        <section class="dns-network-section" id="network-tools">
+            <div class="container dns-network-layout">
+                <div class="dns-network-copy">
+                    <div class="dns-eyebrow dns-eyebrow-light"><span class="dns-eyebrow-line"></span>Visibility, without the clutter</div>
+                    <h2>Your connection.<br><span>In plain sight.</span></h2>
+                    <p>The Network Monitor puts data usage, transfer activity and your configured data limit in one place. No digging through system menus to understand what the browser is moving.</p>
+                    <ul class="dns-check-list">
+                        <li><span>✓</span> View data usage and transfer speeds</li>
+                        <li><span>✓</span> Configure a data limit</li>
+                        <li><span>✓</span> Track the monthly usage cycle</li>
+                    </ul>
+                    <a class="dns-text-link" href="#dns-routing">See how DNS controls fit in <span>→</span></a>
+                </div>
+
+                <div class="dns-monitor-card">
+                    <div class="dns-monitor-head">
+                        <div><span class="dns-monitor-label">NETWORK MONITOR</span><h3>Traffic overview</h3></div>
+                        <span class="dns-monitor-live"><i></i> Interface preview</span>
+                    </div>
+                    <div class="dns-monitor-stats">
+                        <div><span>Download</span><strong>—</strong><small>Live speed</small></div>
+                        <div><span>Upload</span><strong>—</strong><small>Live speed</small></div>
+                        <div><span>Data used</span><strong>—</strong><small>Monthly total</small></div>
+                    </div>
+                    <div class="dns-chart-wrap">
+                        <div class="dns-chart-title"><span>Activity timeline</span><span class="dns-chart-key"><i></i> Download <i class="dns-chart-key-upload"></i> Upload</span></div>
+                        <svg class="dns-chart" viewBox="0 0 650 220" role="img" aria-label="Illustrative network activity chart showing download and upload curves">
+                            <defs>
+                                <linearGradient id="dns-chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#48c8ff" stop-opacity=".26"/><stop offset="1" stop-color="#48c8ff" stop-opacity="0"/></linearGradient>
+                            </defs>
+                            <g class="dns-chart-grid"><path d="M34 25H630M34 70H630M34 115H630M34 160H630M34 205H630"/><path d="M34 25V205M133 25V205M232 25V205M331 25V205M430 25V205M529 25V205M630 25V205"/></g>
+                            <path class="dns-chart-area" d="M34 157 C62 145 74 152 93 130 S128 124 145 136 S180 95 201 105 S232 118 251 90 S286 104 307 78 S345 93 365 82 S395 56 416 72 S451 97 470 76 S505 45 525 61 S564 88 585 56 S614 62 630 42 V205 H34Z"/>
+                            <path class="dns-chart-line" d="M34 157 C62 145 74 152 93 130 S128 124 145 136 S180 95 201 105 S232 118 251 90 S286 104 307 78 S345 93 365 82 S395 56 416 72 S451 97 470 76 S505 45 525 61 S564 88 585 56 S614 62 630 42"/>
+                            <path class="dns-chart-upload" d="M34 183 C68 179 73 166 101 174 S139 183 158 169 S192 179 211 166 S250 172 270 159 S301 170 321 156 S353 165 372 151 S407 160 426 143 S459 157 478 143 S509 154 527 136 S564 147 582 128 S612 140 630 119"/>
+                            <g class="dns-chart-labels"><text x="34" y="218">START</text><text x="331" y="218" text-anchor="middle">TIME</text><text x="630" y="218" text-anchor="end">NOW</text></g>
+                        </svg>
+                        <div class="dns-chart-note">Illustrative preview · live readings are displayed inside the browser.</div>
+                    </div>
+                    <div class="dns-monitor-foot"><span><i class="dns-foot-dot"></i> Data limit</span><span>Configure a monthly cap in Network Monitor</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DNS + BLOCKING FLOW -->
+        <section class="dns-section dns-routing-section" id="dns-routing">
+            <div class="container">
+                <div class="dns-section-heading dns-section-heading-centered">
+                    <div>
+                        <div class="dns-eyebrow"><span class="dns-eyebrow-line"></span>More control under the hood</div>
+                        <h2>Shape how your browser<br><span class="dns-heading-muted">connects to the web.</span></h2>
+                    </div>
+                    <p>Set the rules once, adjust them when you need to. DNS Browser gives you separate controls for content requests and domain resolution.</p>
+                </div>
+
+                <div class="dns-flow-grid">
+                    <article class="dns-flow-card">
+                        <div class="dns-flow-card-heading"><span class="dns-flow-number">A</span><div><h3>Content filtering</h3><p>Reduce unwanted page requests.</p></div></div>
+                        <div class="dns-flow-steps" aria-label="Content filtering flow">
+                            <div class="dns-flow-step"><span class="dns-flow-step-icon">↗</span><span><strong>Page request</strong><small>A website asks for content</small></span></div>
+                            <div class="dns-flow-arrow">↓</div>
+                            <div class="dns-flow-step dns-flow-step-accent"><span class="dns-flow-step-icon">◈</span><span><strong>Blocking rules</strong><small>Filter lists and custom rules</small></span></div>
+                            <div class="dns-flow-arrow">↓</div>
+                            <div class="dns-flow-outcomes"><span class="dns-outcome-allow">✓ Allowed</span><span class="dns-outcome-block">× Blocked</span></div>
+                        </div>
+                        <div class="dns-flow-foot">Built-in AdBlock engine</div>
+                    </article>
+
+                    <article class="dns-flow-card" id="per-site-dns">
+                        <div class="dns-flow-card-heading"><span class="dns-flow-number dns-flow-number-violet">B</span><div><h3>Per-site DNS</h3><p>Choose how each domain resolves.</p></div></div>
+                        <div class="dns-dns-route">
+                            <div class="dns-domain-pill"><span>⌕</span><span><strong>example.com</strong><small>Domain request</small></span></div>
+                            <div class="dns-route-connector"><i></i><span>Match site rule</span><i></i></div>
+                            <div class="dns-resolver-list">
+                                <div class="dns-resolver-item dns-resolver-selected"><span class="dns-resolver-check">✓</span><span><strong>Custom site rule</strong><small>Selected DNS provider</small></span><b>ACTIVE</b></div>
+                                <div class="dns-resolver-item"><span class="dns-resolver-check">↳</span><span><strong>Global DNS</strong><small>Default resolver</small></span></div>
+                                <div class="dns-resolver-item"><span class="dns-resolver-check">↳</span><span><strong>Fallback DNS</strong><small>Backup resolver</small></span></div>
+                            </div>
+                        </div>
+                        <div class="dns-flow-foot">Global · per-site · fallback</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE + ACCOUNT -->
+        <section class="dns-section dns-workspace-section">
+            <div class="container">
+                <div class="dns-section-heading">
+                    <div>
+                        <div class="dns-eyebrow"><span class="dns-eyebrow-line"></span>Designed around your workflow</div>
+                        <h2>Less tab chaos.<br><span class="dns-heading-muted">More room to think.</span></h2>
+                    </div>
+                    <p>Small browser actions add up. DNS Browser makes it easier to keep a session organized, pick up where you left off and move information between devices.</p>
+                </div>
+
+                <div class="dns-workspace-grid">
+                    <article class="dns-workspace-card dns-tabs-card">
+                        <div class="dns-workspace-copy">
+                            <span class="dns-small-label">TAB MANAGEMENT</span>
+                            <h3>Make space for the way you work.</h3>
+                            <p>Group related tabs, drag them into the order that makes sense and restore your previous session when you come back.</p>
+                            <div class="dns-inline-points"><span>Tab groups</span><span>Drag & reorder</span><span>Session restore</span></div>
+                        </div>
+                        <div class="dns-tabs-illustration" aria-hidden="true">
+                            <div class="dns-tab-group-label"><span class="dns-tab-group-dot"></span> Research <b>03</b></div>
+                            <div class="dns-fake-tab dns-fake-tab-active"><span class="dns-favicon">N</span> Notes <i>×</i></div>
+                            <div class="dns-fake-tab"><span class="dns-favicon dns-favicon-purple">D</span> Docs <i>×</i></div>
+                            <div class="dns-fake-tab"><span class="dns-favicon dns-favicon-green">W</span> Website <i>×</i></div>
+                            <div class="dns-tab-drag-hint"><span>⠿</span> Drag tabs to rearrange</div>
+                        </div>
+                    </article>
+
+                    <article class="dns-workspace-card dns-sync-card">
+                        <div class="dns-workspace-copy">
+                            <span class="dns-small-label">MIVEYO ACCOUNT</span>
+                            <h3>Your browser, connected.</h3>
+                            <p>Keep bookmarks, history and saved passwords in sync through your Miveyo Account. Access to saved passwords stays protected by Windows verification.</p>
+                            <div class="dns-inline-points"><span>Bookmarks</span><span>History</span><span>Passwords</span></div>
+                        </div>
+                        <div class="dns-sync-illustration" aria-hidden="true">
+                            <div class="dns-sync-orbit dns-sync-orbit-one"></div><div class="dns-sync-orbit dns-sync-orbit-two"></div>
+                            <div class="dns-sync-core"><span>◈</span><small>MIVEYO</small></div>
+                            <div class="dns-sync-node dns-sync-node-one">▤<small>Bookmarks</small></div>
+                            <div class="dns-sync-node dns-sync-node-two">◷<small>History</small></div>
+                            <div class="dns-sync-node dns-sync-node-three">▣<small>Passwords</small></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SMALL EVERYDAY FEATURES -->
+        <section class="dns-utility-section">
+            <div class="container dns-utility-inner">
+                <div class="dns-utility-intro">
+                    <div class="dns-eyebrow"><span class="dns-eyebrow-line"></span>The details matter</div>
+                    <h2>Useful little things.<br><span class="dns-heading-muted">Built right in.</span></h2>
+                </div>
+                <div class="dns-utility-list">
+                    <div class="dns-utility-item"><span class="dns-utility-icon">▦</span><div><strong>Quick-access new tab</strong><p>Start with search and shortcuts to the sites you use often.</p></div><span class="dns-utility-arrow">↗</span></div>
+                    <div class="dns-utility-item"><span class="dns-utility-icon">⇩</span><div><strong>Quick download access</strong><p>Reach active downloads directly from the browser toolbar.</p></div><span class="dns-utility-arrow">↗</span></div>
+                    <div class="dns-utility-item"><span class="dns-utility-icon">◉</span><div><strong>Hardware acceleration</strong><p>Use graphics hardware for browser rendering on supported systems.</p></div><span class="dns-utility-arrow">↗</span></div>
+                    <div class="dns-utility-item"><span class="dns-utility-icon">⚙</span><div><strong>Organized settings</strong><p>Find appearance, navigation, account and advanced controls in one place.</p></div><span class="dns-utility-arrow">↗</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="dns-cta-section">
+            <div class="container">
+                <div class="dns-cta-card">
+                    <div class="dns-cta-orb dns-cta-orb-one" aria-hidden="true"></div><div class="dns-cta-orb dns-cta-orb-two" aria-hidden="true"></div>
+                    <div class="dns-cta-content">
+                        <div class="dns-eyebrow dns-eyebrow-light"><span class="dns-eyebrow-line"></span>DNS Browser 3.0</div>
+                        <h2>More control.<br>More protection.<br><span>A better way to browse.</span></h2>
+                        <p>DNS Browser 3.0 is actively being developed. Follow the development archive for progress and updates.</p>
+                        <div class="dns-hero-actions">
+                            <a class="dns-btn dns-btn-white" href="dns-browser-dev.html">Explore development updates <span>↗</span></a>
+                            <a class="dns-btn dns-btn-outline" href="support.html">Get support</a>
+                        </div>
+                    </div>
+                    <div class="dns-cta-mark" aria-hidden="true"><img src="assets/images/dns-browser-logo.webp" alt=""></div>
+                </div>
+                <p class="dns-release-note"><span class="dns-status-dot"></span> Version 3.0 is not yet available as a public installer. Existing Download Center builds are from the 2.x generation.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-brand">MIVEYO</div>
+                <div class="footer-small">Software & projects</div>
+                <div class="footer-small" style="margin-top:8px">© 2026 Miveyo. All rights reserved.</div>
+            </div>
+            <div class="footer-links">
+                <a href="dns-browser.html">DNS Browser</a><a href="downloads.html">Downloads</a><a href="support.html">Support</a><a href="event.html">News & events</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+</body>
 </html>
